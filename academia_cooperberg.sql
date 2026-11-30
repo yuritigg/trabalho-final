@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Tempo de geração: 23/10/2026 às 19:21
+-- Tempo de geração: 01/12/2026 às 00:11
 -- Versão do servidor: 10.4.32-MariaDB
 -- Versão do PHP: 8.2.12
 
@@ -20,6 +20,25 @@ SET time_zone = "+00:00";
 --
 -- Banco de dados: `academia_cooperberg`
 --
+
+-- --------------------------------------------------------
+
+--
+-- Estrutura para tabela `funcionario`
+--
+
+CREATE TABLE `funcionario` (
+  `id_funcionario` int(11) NOT NULL,
+  `login` varchar(50) NOT NULL,
+  `senha` varchar(255) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Despejando dados para a tabela `funcionario`
+--
+
+INSERT INTO `funcionario` (`id_funcionario`, `login`, `senha`) VALUES
+(1, 'admin', '123');
 
 -- --------------------------------------------------------
 
@@ -59,14 +78,30 @@ CREATE TABLE `usuario` (
   `endereco_usuario` varchar(200) NOT NULL,
   `telefone_usuario` varchar(11) NOT NULL,
   `genero_usuario` varchar(20) NOT NULL,
-  `id_plano` int(11) NOT NULL,
+  `id_plano` int(11) DEFAULT NULL,
   `altura_usuario` int(11) NOT NULL,
   `peso_usuario` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
+-- Despejando dados para a tabela `usuario`
+--
+
+INSERT INTO `usuario` (`id_usuario`, `nome_usuario`, `email_usuario`, `cpf_usuario`, `data_nasc_usuario`, `endereco_usuario`, `telefone_usuario`, `genero_usuario`, `id_plano`, `altura_usuario`, `peso_usuario`) VALUES
+(1, 'Paulo Plínio', 'paulo.silva@gmail.com', '12345678910', '2004-12-02', 'R. Rodolfo Portela, 10', '51123456789', 'masculino', 2, 142, 80),
+(24, 'Yuri', 'yuri.tiggemann09@gmail.com', '03083360037', '1990-01-01', 'Gustavo H. Schuck, 705', '12345678910', 'masculino', 4, 190, 85),
+(30, 'Rodolfo Portella', 'rodolfo.portella@gmail.com', '12345678910', '0500-05-05', 'R. Rodolfo Portela, 10', '51123456789', 'masculino', 2, 220, 80);
+
+--
 -- Índices para tabelas despejadas
 --
+
+--
+-- Índices de tabela `funcionario`
+--
+ALTER TABLE `funcionario`
+  ADD PRIMARY KEY (`id_funcionario`),
+  ADD UNIQUE KEY `login` (`login`);
 
 --
 -- Índices de tabela `planos`
@@ -86,6 +121,12 @@ ALTER TABLE `usuario`
 --
 
 --
+-- AUTO_INCREMENT de tabela `funcionario`
+--
+ALTER TABLE `funcionario`
+  MODIFY `id_funcionario` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
 -- AUTO_INCREMENT de tabela `planos`
 --
 ALTER TABLE `planos`
@@ -95,17 +136,7 @@ ALTER TABLE `planos`
 -- AUTO_INCREMENT de tabela `usuario`
 --
 ALTER TABLE `usuario`
-  MODIFY `id_usuario` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
-
---
--- Restrições para tabelas despejadas
---
-
---
--- Restrições para tabelas `usuario`
---
-ALTER TABLE `usuario`
-  ADD CONSTRAINT `fk_usuario_plano` FOREIGN KEY (`id_plano`) REFERENCES `planos` (`id_plano`) ON UPDATE CASCADE;
+  MODIFY `id_usuario` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=31;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

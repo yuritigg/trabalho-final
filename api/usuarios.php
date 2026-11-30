@@ -1,12 +1,10 @@
 <?php
-// CRUD simples de clientes
-// GET    /clientes.php          -> lista todos
-// GET    /clientes.php?id=1     -> busca um
-// POST   /clientes.php          -> cadastra (nome, email, telefone)
-// PUT    /clientes.php?id=1     -> atualiza (nome, email, telefone)
-//
-// Todas as rotas exigem o cabecalho:  Authorization: Bearer <token>
 
+session_start();
+if (!isset($_SESSION['id_funcionario'])) {
+    http_response_code(401); // 401 = não autorizado
+    exit;
+}
 require '../usuarioDAO.php';
 
 // Token fixo da API (o mesmo para todos os clientes da API)

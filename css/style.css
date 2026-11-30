@@ -788,3 +788,30 @@ select.campo:invalid {
         margin-bottom: 6px;
     }
 }
+
+/* ==========================================================================
+   Login
+   ========================================================================== */
+.conteudo--login {
+    justify-content: center; /* centraliza o cartão na altura da tela */
+}
+
+.conteudo--login::before {
+    background-image: url("../img/fundo-cadastrar.webp");
+}
+
+.cartao--login {
+    max-width: 420px; /* um pouco mais estreito que os outros cartões */
+}
+
+/* Logout */
+.topo {
+    position: relative; /* vira a "referência" para o botão se posicionar */
+}
+
+.menu__item--sair {
+    position: absolute; /* sai da fila dos outros itens */
+    top: 16px;
+    right: 16px;
+}
+

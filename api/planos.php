@@ -1,15 +1,10 @@
 <?php
-// CRUD de planos da academia
-// GET    api/planos.php          -> lista todos
-// GET    api/planos.php?id=1     -> busca um
-// POST   api/planos.php          -> cadastra
-// PUT    api/planos.php?id=1     -> atualiza
-// DELETE api/planos.php?id=1     -> exclui (so se nenhum usuario estiver no plano)
-//
-// POST e PUT recebem um JSON com os campos:
-//   nome_plano, valor_plano
-//
-// Todas as rotas exigem o cabecalho:  Authorization: Bearer <token>
+
+session_start();
+if (!isset($_SESSION['id_funcionario'])) {
+    http_response_code(401); // 401 = não autorizado
+    exit;
+}
 
 require '../planoDAO.php';
 

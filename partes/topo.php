@@ -1,6 +1,10 @@
 <?php
-// Cabecalho comum a todas as paginas.
-// Antes do include, defina: $titulo (texto da aba) e $pagina (item ativo do menu).
+session_start();
+if (!isset($_SESSION['id_funcionario'])) {
+    header('Location: login.php');
+    exit;
+}
+
 $itensMenu = [
     'listar'    => ['Alunos', 'listar.php'],
     'cadastrar' => ['Novo aluno', 'cadastrar.php'],
@@ -32,4 +36,7 @@ $itensMenu = [
                    <?= $pagina === $chave ? 'aria-current="page"' : '' ?>><?= $texto ?></a>
             <?php endforeach; ?>
         </nav>
+
+        <a href="logout.php" class="menu__item menu__item--sair">Sair</a>
+    </header>
     </header>
